@@ -513,6 +513,15 @@ html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
   .showroom-visit-actions { align-items: flex-start; flex-direction: column; }
 }
 
+/* Keep Vietnamese diacritics consistent in editorial/display headings. */
+:root { --serif: "Be Vietnam Pro", Arial, sans-serif; }
+.hero-panel h1 { font-family: "Be Vietnam Pro", Arial, sans-serif; font-style: normal; letter-spacing: 0; font-kerning: normal; }
+.catalog-intro h2 i,.contact-information h2 em,.showroom-experience-heading h2 em,.archive-heading h2 em {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-style: italic;
+}
+.showroom-card h3 { font-family: "Be Vietnam Pro", Arial, sans-serif; }
+
 /* Project and collection archive pages */
 .project-archive,.collection-archive { padding: clamp(64px, 8vw, 108px) 7% clamp(76px, 9vw, 120px); }
 .project-archive { background: #f6f5f2; }
