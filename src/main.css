@@ -230,3 +230,89 @@ html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
 .area-result>strong small { color:#d1c4b9; font-size:11px; font-weight:400; }
 .area-disclaimer { margin:10px 0 0; color:#85817d; font-size:9px; line-height:1.6; }
 @media(max-width:760px) { .area-calculator { margin-top:28px; padding:19px; } .area-calculator-heading h2 { font-size:17px; } .area-result { padding:12px; } .area-result>strong { font-size:28px; } }
+
+/* Refined product detail and area estimator */
+.detail-copy {
+  align-self: start;
+  padding: clamp(24px, 3.1vw, 44px);
+  border: 1px solid #ece8e3;
+  background: linear-gradient(145deg, #fff 0%, #faf9f7 100%);
+  box-shadow: 0 18px 50px #28221c0a;
+}
+.detail-copy > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8a7565;
+  font-weight: 500;
+}
+.detail-copy > .eyebrow::before { width: 22px; height: 1px; background: #a59b92; content: ''; }
+.detail-copy h1 {
+  margin: 17px 0 10px;
+  font-size: clamp(30px, 3.1vw, 43px);
+  line-height: 1.12;
+  letter-spacing: .025em;
+}
+.detail-copy > p:not(.eyebrow) { color: #66615c; line-height: 1.85; }
+.detail-copy dl { column-gap: 28px; margin: 24px 0 16px; border-top-color: #dcd6d0; }
+.detail-copy dl div { padding: 14px 0 12px; border-bottom-color: #e7e2dc; }
+.detail-copy dt { color: #91877f; font-size: 9px; font-weight: 500; }
+.detail-copy dd { margin-top: 6px; color: #282522; font-size: 13px; font-weight: 400; }
+.detail-actions { align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; }
+.detail-actions .button { min-height: 48px; }
+.area-calculator {
+  position: relative;
+  overflow: hidden;
+  margin-top: 34px;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid #e6e0d9;
+  background: linear-gradient(145deg, #fbfaf8 0%, #f2efeb 100%);
+  box-shadow: 0 16px 42px #30271f0b;
+}
+.area-calculator::before { position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #a59b92, #d8cfc5 46%, transparent); content: ''; }
+.area-calculator-heading { gap: 15px; }
+.area-calculator-index { width: 42px; height: 42px; border: 0; background: #292929; color: #e2d6ca; font-size: 10px; }
+.area-calculator-heading .eyebrow { margin-bottom: 2px; color: #8a7565; }
+.area-calculator-heading h2 { font-size: 20px; letter-spacing: .015em; }
+.area-calculator-description { margin: 18px 0 12px; color: #79736d; font-size: 11px; }
+.area-input-control {
+  min-height: 68px;
+  grid-template-columns: 48px minmax(0,1fr) 48px;
+  overflow: hidden;
+  border: 1px solid #d9d3cd;
+  box-shadow: 0 4px 14px #29292908;
+  transition: border-color .2s, box-shadow .2s;
+}
+.area-input-control:focus-within { border-color: #a59b92; box-shadow: 0 0 0 3px #a59b921c; }
+.area-input-control > button { background: #292929; font-size: 21px; font-weight: 300; }
+.area-input-control > button:hover { background: #514941; }
+.area-input-control > button:active { background: #a59b92; }
+.area-input-control > label { gap: 1px; padding: 9px 16px; }
+.area-input-control > label > span,.area-result > div > span { color: #8e837a; font-size: 8px; letter-spacing: .15em; }
+.area-input-control input { font-size: 24px; line-height: 1.2; }
+.area-input-control label b { color: #867b72; }
+.area-result {
+  min-height: 74px;
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(110deg, #272727 0%, #37332f 100%);
+  box-shadow: 0 8px 18px #29292914;
+}
+.area-result > div > span { color: #d5c7ba; }
+.area-result > div > p { color: #ddd8d3; font-size: 10px; }
+.area-result > strong { display: flex; align-items: baseline; gap: 7px; color: #fff; font-size: 37px; font-weight: 400; letter-spacing: -.035em; }
+.area-result > strong small { color: #d6c9bd; font-size: 11px; letter-spacing: .04em; }
+.area-disclaimer { margin-top: 12px; color: #827b74; font-size: 9px; }
+@media(max-width:760px) {
+  .detail-copy { padding: 22px 18px; }
+  .detail-copy dl { column-gap: 18px; margin-top: 18px; }
+  .detail-actions { gap: 8px; }
+  .detail-actions .button { flex: 1 1 auto; justify-content: center; }
+  .area-calculator { margin-top: 24px; padding: 20px 16px 17px; }
+  .area-calculator-heading h2 { font-size: 18px; }
+  .area-input-control { min-height: 64px; grid-template-columns: 44px minmax(0,1fr) 44px; }
+  .area-input-control > label { padding-inline: 12px; }
+  .area-input-control input { font-size: 22px; }
+  .area-result { min-height: 68px; padding: 12px; }
+  .area-result > strong { font-size: 30px; }
+}
