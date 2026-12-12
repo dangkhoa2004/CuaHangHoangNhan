@@ -540,6 +540,13 @@ html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
   font-style: italic;
 }
 .showroom-card h3 { font-family: "Be Vietnam Pro", Arial, sans-serif; }
+.commitment h2,.commitment h2 i {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: clamp(26px, 4vw, 42px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .03em;
+}
 
 /* Project and collection archive pages */
 .project-archive,.collection-archive { padding: clamp(64px, 8vw, 108px) 7% clamp(76px, 9vw, 120px); }
