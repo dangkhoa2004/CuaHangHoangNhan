@@ -19,7 +19,10 @@ const defaultDescription = 'Gạch men Hoàng Nhân cung cấp gạch ốp lát 
 const socialImage = `${siteUrl}/og-hoangnhan.png`;
 
 const router = createRouter({
-  history: createWebHistory(),
+  // Keep Vue Router mounted under the GitHub Pages project path when deployed.
+  // Without this, opening the project root after leaving a nested route can
+  // resolve routes and static assets against the account domain root.
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
