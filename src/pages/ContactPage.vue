@@ -6,9 +6,96 @@ import { questions as fallbackQuestions } from '../data';
 import type { QuestionItem } from '../types';
 
 const questions = ref<QuestionItem[]>(fallbackQuestions.map(([question, answer]) => ({ question, answer })));
-const form=ref({fullName:'',phone:'',email:'',note:''});
-const message=ref('');
+const form = ref({ fullName: '', phone: '', email: '', note: '' });
+const message = ref('');
 
-function submit(){const subject=encodeURIComponent('Yêu cầu tư vấn vật liệu');const body=encodeURIComponent(`Họ tên: ${form.value.fullName}\nĐiện thoại: ${form.value.phone}\nEmail: ${form.value.email}\nNhu cầu: ${form.value.note}`);message.value='Ứng dụng email sẽ mở để bạn gửi yêu cầu.';location.href=`mailto:hello@gachmenhoangnhan.vn?subject=${subject}&body=${body}`}
+function submit() {
+  const subject = encodeURIComponent('Yêu cầu tư vấn vật liệu');
+  const body = encodeURIComponent(
+    `Họ tên: ${form.value.fullName}\nĐiện thoại: ${form.value.phone}\nEmail: ${form.value.email || 'Chưa cung cấp'}\nNhu cầu: ${form.value.note || 'Cần tư vấn thêm'}`,
+  );
+  message.value = 'Đang mở ứng dụng email để bạn gửi yêu cầu.';
+  window.location.href = `mailto:hello@gachmenhoangnhan.vn?subject=${subject}&body=${body}`;
+}
 </script>
-<template><main><PageHero title="LIÊN HỆ HOÀNG NHÂN" eyebrow="CHÚNG TÔI LUÔN SẴN SÀNG LẮNG NGHE" description="Chia sẻ ý tưởng, đội ngũ của chúng tôi sẽ cùng bạn tìm giải pháp vật liệu phù hợp."/><section class="content-area"><div class="detail-grid"><div><p class="eyebrow">KẾT NỐI VỚI CHUYÊN VIÊN</p><h2>Hãy kể chúng tôi nghe<br/>về không gian của bạn.</h2><p>Hotline: <a href="tel:0934219292">0934 219 292</a><br/>Email: hello@gachmenhoangnhan.vn</p><p>Showroom TP. Hồ Chí Minh<br/>Showroom Hà Nội<br/>Kho miền Nam &amp; miền Bắc</p></div><form class="contact-form" @submit.prevent="submit"><input v-model="form.fullName" placeholder="Họ và tên" required/><input v-model="form.phone" placeholder="Số điện thoại"/><input v-model="form.email" type="email" placeholder="Email"/><textarea v-model="form.note" placeholder="Chia sẻ nhu cầu của bạn" rows="5"/><button class="button button-dark">GỬI YÊU CẦU <font-awesome-icon class="ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" /></button><small class="form-message">{{message}}</small></form></div></section><QuestionGrid :questions="questions"/></main></template>
+
+<template>
+  <main>
+    <PageHero
+      title="LIÊN HỆ HOÀNG NHÂN"
+      eyebrow="CHÚNG TÔI LUÔN SẴN SÀNG LẮNG NGHE"
+      description="Chia sẻ ý tưởng, đội ngũ của chúng tôi sẽ cùng bạn tìm giải pháp vật liệu phù hợp."
+    />
+
+    <section class="contact-connect" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div class="contact-information">
+          <p class="contact-kicker"><span></span> KẾT NỐI VỚI CHUYÊN VIÊN</p>
+          <p class="contact-index">TƯ VẤN VẬT LIỆU · HẢI PHÒNG</p>
+          <h2 id="contact-title">Cùng bạn chọn<br /><em>đúng chất liệu.</em></h2>
+          <p class="contact-intro-copy">Từ một viên gạch đầu tiên đến tổng thể không gian, Hoàng Nhân sẵn sàng lắng nghe và tư vấn giải pháp phù hợp với nhu cầu của bạn.</p>
+
+          <div class="contact-methods" aria-label="Thông tin liên hệ">
+            <a class="contact-method" href="tel:0934219292">
+              <span class="contact-method-icon"><font-awesome-icon class="ui-icon" icon="phone" aria-hidden="true" /></span>
+              <span class="contact-method-copy"><small>GỌI TƯ VẤN</small><strong>0934 219 292</strong></span>
+              <font-awesome-icon class="contact-method-arrow ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" />
+            </a>
+            <a class="contact-method" href="tel:0869032345">
+              <span class="contact-method-icon"><font-awesome-icon class="ui-icon" icon="phone" aria-hidden="true" /></span>
+              <span class="contact-method-copy"><small>HOTLINE</small><strong>0869 032 345</strong></span>
+              <font-awesome-icon class="contact-method-arrow ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" />
+            </a>
+            <a class="contact-method" href="mailto:hello@gachmenhoangnhan.vn">
+              <span class="contact-method-icon"><font-awesome-icon class="ui-icon" icon="envelope" aria-hidden="true" /></span>
+              <span class="contact-method-copy"><small>EMAIL</small><strong>hello@gachmenhoangnhan.vn</strong></span>
+              <font-awesome-icon class="contact-method-arrow ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" />
+            </a>
+          </div>
+
+          <a class="contact-address" href="https://maps.app.goo.gl/TqEg57ARusxQWsiJ6" target="_blank" rel="noopener noreferrer">
+            <span class="contact-address-icon"><font-awesome-icon class="ui-icon" icon="location-dot" aria-hidden="true" /></span>
+            <span><small>GHÉ THĂM SHOWROOM</small><strong>Đại Lộc 5, Đại Hợp, Kiến Thụy,<br />TP. Hải Phòng</strong></span>
+            <span class="contact-address-link">CHỈ ĐƯỜNG <font-awesome-icon class="ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" /></span>
+          </a>
+        </div>
+
+        <div class="contact-form-panel">
+          <div class="contact-form-heading">
+            <span class="contact-form-index">01 <i></i> 02</span>
+            <p class="eyebrow">GỬI LỜI NHẮN CHO CHÚNG TÔI</p>
+            <h3>Nhận tư vấn<br />theo nhu cầu của bạn.</h3>
+            <p>Để lại thông tin, chuyên viên Hoàng Nhân sẽ liên hệ và hỗ trợ bạn sớm nhất.</p>
+          </div>
+
+          <form class="contact-form contact-form--refined" @submit.prevent="submit">
+            <div class="contact-fields">
+              <label class="contact-field">
+                <span>HỌ VÀ TÊN <i>*</i></span>
+                <input v-model="form.fullName" name="name" autocomplete="name" placeholder="Tên của bạn" required />
+              </label>
+              <label class="contact-field">
+                <span>SỐ ĐIỆN THOẠI <i>*</i></span>
+                <input v-model="form.phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" required />
+              </label>
+              <label class="contact-field contact-field--wide">
+                <span>EMAIL <small>(KHÔNG BẮT BUỘC)</small></span>
+                <input v-model="form.email" name="email" type="email" autocomplete="email" placeholder="email@cuaban.com" />
+              </label>
+              <label class="contact-field contact-field--wide">
+                <span>BẠN ĐANG QUAN TÂM ĐIỀU GÌ?</span>
+                <textarea v-model="form.note" name="note" placeholder="Ví dụ: chọn gạch lát nền cho nhà mới, cần tư vấn kích thước…" rows="4" />
+              </label>
+            </div>
+            <div class="contact-form-actions">
+              <button class="button button-dark" type="submit">GỬI YÊU CẦU <font-awesome-icon class="ui-icon" icon="arrow-right" aria-hidden="true" /></button>
+              <small class="form-message" aria-live="polite">{{ message || 'Thông tin của bạn chỉ dùng để liên hệ tư vấn.' }}</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <QuestionGrid :questions="questions" />
+  </main>
+</template>

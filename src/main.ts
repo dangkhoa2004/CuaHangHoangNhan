@@ -6,6 +6,7 @@ import {
   faArrowUpRightFromSquare,
   faBars,
   faBookOpen,
+  faEnvelope,
   faLayerGroup,
   faLocationDot,
   faMagnifyingGlass,
@@ -17,6 +18,6 @@ import App from './App.vue';
 import router from './router';
 import './main.css';
 
-library.add(faArrowRight, faArrowUpRightFromSquare, faBars, faBookOpen, faLayerGroup, faLocationDot, faMagnifyingGlass, faPhone, faSliders, faXmark);
+library.add(faArrowRight, faArrowUpRightFromSquare, faBars, faBookOpen, faEnvelope, faLayerGroup, faLocationDot, faMagnifyingGlass, faPhone, faSliders, faXmark);
 
 createApp(App).component('font-awesome-icon', FontAwesomeIcon).use(router).mount('#app');
