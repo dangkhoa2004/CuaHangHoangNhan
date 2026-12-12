@@ -50,3 +50,9 @@ location / {
 ## SEO
 
 Metadata theo route nằm trong `src/router.ts`. Metadata mặc định, Open Graph, JSON-LD, favicon, manifest, robots và sitemap nằm trong `index.html` và `public/`. Đây là SPA nên metadata route được cập nhật sau khi JavaScript chạy; cần prerender hoặc SSR/SSG nếu muốn HTML SEO riêng cho từng route.
+
+## GitHub Pages
+
+The deployment workflow at `.github/workflows/pages.yml` builds and publishes the site whenever changes are pushed to `main`. It deploys to `https://dangkhoa2004.github.io/CuaHangHoangNhan/`. Vue Router direct links are supported by publishing a `404.html` fallback, and Vite uses the repository subpath as its production base.
+
+To publish an update, commit and push to `main`. In the GitHub repository, Pages must use **GitHub Actions** as its deployment source. The workflow has the required Pages and OIDC permissions.

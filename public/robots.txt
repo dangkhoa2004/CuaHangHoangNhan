@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Sitemap: https://gachmenhoangnhan.vn/sitemap.xml
+Sitemap: https://dangkhoa2004.github.io/CuaHangHoangNhan/sitemap.xml
+
