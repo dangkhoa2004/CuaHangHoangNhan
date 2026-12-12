@@ -1,0 +1,2 @@
+<script setup lang="ts">withDefaults(defineProps<{title:string;eyebrow?:string;description?:string;breadcrumb?:string}>(),{eyebrow:'',description:'',breadcrumb:''});</script>
+<template><section class="page-hero"><div v-if="breadcrumb" class="breadcrumbs"><RouterLink to="/">TRANG CHỦ</RouterLink>　/　{{breadcrumb}}</div><p v-if="eyebrow" class="eyebrow">{{eyebrow}}</p><h1>{{title}}</h1><p v-if="description">{{description}}</p></section></template>

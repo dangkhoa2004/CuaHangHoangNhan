@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Gạch men Hoàng Nhân",
+  "short_name": "Hoàng Nhân",
+  "description": "Gạch ốp lát và vật liệu xây dựng tuyển chọn cho nhà ở, công trình và dự án.",
+  "lang": "vi-VN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,22 @@
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+import { RouterLink } from 'vue-router';
+const scrolled = ref(false);
+const menuOpen = ref(false);
+const update = () => { scrolled.value = window.scrollY > 32; };
+onMounted(() => window.addEventListener('scroll', update, { passive: true }));
+onUnmounted(() => window.removeEventListener('scroll', update));
+</script>
+
+<template>
+  <div class="utility"><RouterLink to="/catalog">CATALOG</RouterLink><a class="utility-phone" href="tel:0934219292">HOTLINE <b>0934 219 292</b></a><RouterLink to="/san-pham" aria-label="Tìm kiếm"><font-awesome-icon class="ui-icon" icon="magnifying-glass" aria-hidden="true" /></RouterLink><RouterLink to="/lien-he">BÁO GIÁ <font-awesome-icon class="ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" /></RouterLink></div>
+  <header class="site-header" :class="{ scrolled }">
+    <RouterLink class="brand-lockup" to="/" aria-label="Gạch men Hoàng Nhân trang chủ"><img src="/img/logo_hoangnhan_transparent.png" alt="" /><span class="brand-lockup-copy"><strong>HOÀNG NHÂN</strong><small>GẠCH MEN &amp; VẬT LIỆU XÂY DỰNG</small></span></RouterLink>
+    <button class="menu-toggle" :aria-label="menuOpen ? 'Đóng menu' : 'Mở menu'" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen"><font-awesome-icon class="ui-icon" :icon="menuOpen ? 'xmark' : 'bars'" aria-hidden="true" /></button>
+    <nav class="main-nav" :class="{ open: menuOpen }" aria-label="Điều hướng chính">
+      <RouterLink to="/" @click="menuOpen = false">TRANG CHỦ</RouterLink>
+      <div class="nav-products"><RouterLink to="/san-pham" @click="menuOpen = false">SẢN PHẨM</RouterLink><div class="mega"><strong>KHÁM PHÁ SẢN PHẨM</strong><RouterLink to="/san-pham">Tất cả sản phẩm</RouterLink><RouterLink to="/san-pham?size=60x120">Gạch khổ lớn</RouterLink><RouterLink to="/san-pham?pattern=Marble">Vân đá Marble</RouterLink><RouterLink to="/san-pham?surface=Nhám">Bề mặt chống trơn</RouterLink></div></div>
+      <RouterLink to="/bo-suu-tap" @click="menuOpen = false">BỘ SƯU TẬP</RouterLink><RouterLink to="/du-an" @click="menuOpen = false">DỰ ÁN</RouterLink><RouterLink to="/blog" @click="menuOpen = false">BLOG</RouterLink><RouterLink to="/showroom" @click="menuOpen = false">SHOWROOM</RouterLink><RouterLink to="/lien-he" @click="menuOpen = false">LIÊN HỆ</RouterLink>
+    </nav>
+  </header>
+</template>
