@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import PageHero from '../components/PageHero.vue';
 import ProductGrid from '../components/ProductGrid.vue';
@@ -15,6 +15,7 @@ const pattern = ref(String(route.query.pattern || ''));
 const search = ref('');
 const sort = ref('featured');
 const filtersOpen = ref(false);
+const listingSection = ref<HTMLElement | null>(null);
 
 const categories = [
   { title: 'Tất cả sản phẩm', value: '', image: collections[0].image },
@@ -37,6 +38,11 @@ const filtered = computed(() => {
 });
 const activeCount = computed(() => [category.value, size.value, surface.value, pattern.value, search.value].filter(Boolean).length);
 function resetFilters() { category.value = ''; size.value = ''; surface.value = ''; pattern.value = ''; search.value = ''; sort.value = 'featured'; }
+function selectCategory(value: string) {
+  category.value = value;
+  filtersOpen.value = false;
+  nextTick(() => listingSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+}
 </script>
 
 <template>
@@ -50,12 +56,12 @@ function resetFilters() { category.value = ''; size.value = ''; surface.value = 
     </section>
 
     <section class="catalog-categories" aria-label="Danh mục gạch">
-      <button v-for="item in categories" :key="item.title" class="category-tile" :class="{ active: category === item.value }" @click="category = item.value">
+      <button v-for="item in categories" :key="item.title" class="category-tile" :class="{ active: category === item.value }" :aria-pressed="category === item.value" @click="selectCategory(item.value)">
         <img :src="item.image" alt="" loading="lazy"/><span>{{ item.title }}</span><font-awesome-icon class="ui-icon" icon="arrow-right" aria-hidden="true"/>
       </button>
     </section>
 
-    <section class="catalog-listing">
+    <section id="product-listing" ref="listingSection" class="catalog-listing">
       <div class="catalog-listing-heading"><div><p class="eyebrow">DANH MỤC VẬT LIỆU</p><h2>Mẫu gạch tuyển chọn</h2></div><p>Chọn một mẫu để xem thông tin và yêu cầu báo giá.</p></div>
       <div class="catalog-toolbar">
         <label class="catalog-search"><font-awesome-icon class="ui-icon" icon="magnifying-glass" aria-hidden="true"/><input v-model="search" type="search" placeholder="Tìm tên gạch, mã sản phẩm…" aria-label="Tìm sản phẩm"/></label>
