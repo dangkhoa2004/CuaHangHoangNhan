@@ -1,23 +1,25 @@
 <script setup lang="ts">
 import SectionHeading from './SectionHeading.vue';
 
+const assetBase = import.meta.env.BASE_URL;
+
 const suppliers = [
-  { name: 'VIGLACERA', mark: 'V', logo: '/img/viglacera.webp' },
-  { name: 'ĐỒNG TÂM', mark: 'ĐT', logo: '/img/dongtam.jpg' },
+  { name: 'VIGLACERA', mark: 'V', logo: 'img/viglacera.webp' },
+  { name: 'ĐỒNG TÂM', mark: 'ĐT', logo: 'img/dongtam.jpg' },
   { name: 'PRIME', mark: 'P' },
-  { name: 'TASA', mark: 'T', logo: '/img/tasa.jpg' },
-  { name: 'VITTO', mark: 'VT', logo: '/img/vitto.webp' },
+  { name: 'TASA', mark: 'T', logo: 'img/tasa.jpg' },
+  { name: 'VITTO', mark: 'VT', logo: 'img/vitto.webp' },
   { name: 'CMC', mark: 'C' },
-  { name: 'CATALAN', mark: 'CA', logo: '/img/catalan.jpg' },
-  { name: 'Á MỸ', mark: 'ÁM', logo: '/img/amy.jpg' },
-  { name: 'MIKADO', mark: 'M', logo: '/img/mikado.jpg' },
-  { name: 'TAICERA', mark: 'TC', logo: '/img/taicera.png' },
+  { name: 'CATALAN', mark: 'CA', logo: 'img/catalan.jpg' },
+  { name: 'Á MỸ', mark: 'ÁM', logo: 'img/amy.jpg' },
+  { name: 'MIKADO', mark: 'M', logo: 'img/mikado.jpg' },
+  { name: 'TAICERA', mark: 'TC', logo: 'img/taicera.png' },
   { name: 'THẠCH BÀN', mark: 'TB' },
   { name: 'EUROTILE', mark: 'E' },
-  { name: 'TOKO', mark: 'TK', logo: '/img/toko.png' },
-  { name: 'KOVA', mark: 'K', logo: '/img/kova.png' },
-  { name: 'HUGE', mark: 'H', logo: '/img/huge.png' },
-  { name: 'SECOIN', mark: 'S', logo: '/img/secoin.jpg' },
+  { name: 'TOKO', mark: 'TK', logo: 'img/toko.png' },
+  { name: 'KOVA', mark: 'K', logo: 'img/kova.png' },
+  { name: 'HUGE', mark: 'H', logo: 'img/huge.png' },
+  { name: 'SECOIN', mark: 'S', logo: 'img/secoin.jpg' },
 ];
 </script>
 
@@ -35,7 +37,7 @@ const suppliers = [
     <SectionHeading eyebrow="GẠCH ỐP LÁT · VẬT LIỆU HOÀN THIỆN · THIẾT BỊ" title="ĐỐI TÁC THIẾT KẾ &amp; CUNG CẤP" />
     <div class="partner-grid">
       <div v-for="supplier in suppliers" :key="supplier.name" class="partner-card" :class="{ 'partner-card--logo': supplier.logo }" :aria-label="supplier.name">
-        <img v-if="supplier.logo" class="partner-logo-image" :src="supplier.logo" :alt="`Logo ${supplier.name}`" loading="lazy" />
+        <img v-if="supplier.logo" class="partner-logo-image" :src="assetBase + supplier.logo" :alt="`Logo ${supplier.name}`" loading="lazy" />
         <template v-else>
         <font-awesome-icon class="partner-mark ui-icon" icon="layer-group" role="img" :aria-label="`Biểu trưng ${supplier.name}`" />
         <span>{{ supplier.name }}</span>
