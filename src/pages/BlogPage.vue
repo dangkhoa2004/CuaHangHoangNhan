@@ -1,0 +1,2 @@
+<script setup lang="ts">import PageHero from '../components/PageHero.vue';import JournalGrid from '../components/JournalGrid.vue';import {posts as items} from '../data';</script>
+<template><main><PageHero title="TIN TỨC & CẨM NANG" eyebrow="GÓC CẢM HỨNG" description="Kiến thức vật liệu và góc nhìn thiết kế giúp bạn tạo nên không gian của riêng mình."/><JournalGrid :posts="items" listing/></main></template>

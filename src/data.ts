@@ -14,9 +14,9 @@ export const collections = [
 const productImages = ['photo-1600607687939-ce8a6c25118c','photo-1600210492486-724fe5c67fb0','photo-1600566753086-00f18fb6b3ea','photo-1600607687920-4e2a09cf159d','photo-1600607687644-c7171b42498f','photo-1600566753190-17f0baa2a6c3','photo-1600607687939-ce8a6c25118c','photo-1600210492486-724fe5c67fb0'];
 export const products = productImages.map((img, i) => ({ id: i + 1, name: ['CALACATTA GOLD','TRAVERTINO IVORY','SANDSTONE GREY','OAK NATURAL','STATUARIO WHITE','LIMESTONE BEIGE','ONYX PEARL','CONCRETE ASH'][i], slug: `lux-${i + 1}`, sizeLabel: ['60x120','80x260','60x60','120x120'][i % 4], sku: `LC-${260 + i}`, image: photo(img, 800), categoryLabel: ['Gạch lát nền','Gạch ốp tường','Gạch lát sân','Gạch trang trí'][i % 4], patternType: ['Vân đá Marble','Travertine','Sandstone','Vân gỗ'][i % 4] }));
 export const projects = [
-  { title: 'SANCTUARY', location: 'Vũng Tàu', image: photo('photo-1600607687939-ce8a6c25118c'), summary: 'Chất liệu tự nhiên mở ra nhịp sống nghỉ dưỡng bên biển.' },
-  { title: 'KHÁCH SẠN THE LEAF', location: 'Đà Lạt', image: photo('photo-1600210492486-724fe5c67fb0'), summary: 'Sự giao thoa tinh tế giữa kiến trúc đương đại và thiên nhiên.' },
-  { title: 'BIỆT THỰ BÁN CỔ ĐIỂN', location: 'Cần Giờ', image: photo('photo-1600566753086-00f18fb6b3ea'), summary: 'Vân đá thanh lịch tạo nên dấu ấn riêng cho không gian.' },
+  { title: 'SANCTUARY', slug: 'sanctuary-vung-tau', location: 'Vũng Tàu', image: photo('photo-1600607687939-ce8a6c25118c'), summary: 'Chất liệu tự nhiên mở ra nhịp sống nghỉ dưỡng bên biển.' },
+  { title: 'KHÁCH SẠN THE LEAF', slug: 'the-leaf-da-lat', location: 'Đà Lạt', image: photo('photo-1600210492486-724fe5c67fb0'), summary: 'Sự giao thoa tinh tế giữa kiến trúc đương đại và thiên nhiên.' },
+  { title: 'BIỆT THỰ BÁN CỔ ĐIỂN', slug: 'biet-thu-can-gio', location: 'Cần Giờ', image: photo('photo-1600566753086-00f18fb6b3ea'), summary: 'Vân đá thanh lịch tạo nên dấu ấn riêng cho không gian.' },
 ];
 export const posts = [
   { title: 'Chọn gạch khổ lớn cho không gian hiện đại', slug: 'chon-gach-kho-lon', image: photo('photo-1600607687920-4e2a09cf159d'), excerpt: 'Tỷ lệ, đường ron và cách ánh sáng làm nổi bật vẻ đẹp vật liệu.' },
@@ -39,4 +39,3 @@ export const pillars = [
   { title: 'CÔNG NGHỆ', text: 'Bề mặt kháng khuẩn, ion âm và hạn chế bám bẩn.', image: photo('photo-1600566753086-00f18fb6b3ea') },
   { title: 'GIÁ TỐT', text: 'Nhập khẩu trực tiếp, giá cạnh tranh và minh bạch.', image: photo('photo-1600607687920-4e2a09cf159d') },
 ];
-export const api = import.meta.env.VITE_API_URL || '';

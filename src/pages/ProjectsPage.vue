@@ -1,0 +1,2 @@
+<script setup lang="ts">import ProjectGrid from '../components/ProjectGrid.vue';import PageHero from '../components/PageHero.vue';import {projects as items} from '../data';</script>
+<template><main><PageHero title="DỰ ÁN TIÊU BIỂU" eyebrow="CÙNG KIẾN TẠO KHÔNG GIAN" description="Vật liệu Hoàng Nhân đồng hành cùng những công trình mang dấu ấn riêng."/><ProjectGrid :projects="items" listing/></main></template>

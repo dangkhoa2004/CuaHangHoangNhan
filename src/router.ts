@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import SiteLayout from './layouts/SiteLayout.vue';
-import AdminLayout from './layouts/AdminLayout.vue';
 import HomePage from './pages/HomePage.vue';
 import ProductsPage from './pages/ProductsPage.vue';
 import ProductDetailPage from './pages/ProductDetailPage.vue';
@@ -13,7 +12,6 @@ import BlogDetailPage from './pages/BlogDetailPage.vue';
 import ShowroomPage from './pages/ShowroomPage.vue';
 import CatalogPage from './pages/CatalogPage.vue';
 import ContactPage from './pages/ContactPage.vue';
-import AdminPage from './pages/AdminPage.vue';
 
 const siteUrl = 'https://gachmenhoangnhan.vn';
 const defaultTitle = 'Gạch men Hoàng Nhân | Gạch ốp lát & Vật liệu xây dựng Hải Phòng';
@@ -23,11 +21,6 @@ const socialImage = `${siteUrl}/og-hoangnhan.png`;
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    {
-      path: '/admin',
-      component: AdminLayout,
-      children: [{ path: '', component: AdminPage, meta: { title: 'Quản trị nội dung | Hoàng Nhân', description: 'Trang quản trị nội dung Gạch men Hoàng Nhân.', robots: 'noindex,nofollow' } }],
-    },
     {
       path: '/',
       component: SiteLayout,
