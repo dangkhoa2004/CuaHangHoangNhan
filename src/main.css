@@ -28,8 +28,27 @@ html { scroll-behavior: smooth; }
   white-space: nowrap;
 }
 .main-nav > .nav-products { position: relative; }
+.main-nav > .nav-products > .mega {
+  display: block;
+  top: calc(100% - 2px);
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-12px) scale(.985);
+  transform-origin: top center;
+  box-shadow: 0 18px 42px #0003;
+  transition: opacity .24s ease, transform .32s cubic-bezier(.2,.75,.2,1), visibility 0s linear .32s;
+  will-change: opacity, transform;
+}
 .main-nav > .nav-products:hover > .mega,
-.main-nav > .nav-products:focus-within > .mega { display: block; }
+.main-nav > .nav-products:focus-within > .mega {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
 @media (max-width: 760px) {
   .main-nav > .nav-products > a { padding: 14px 0; font-size: 10px; }
 }
