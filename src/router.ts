@@ -13,10 +13,14 @@ import ShowroomPage from './pages/ShowroomPage.vue';
 import CatalogPage from './pages/CatalogPage.vue';
 import ContactPage from './pages/ContactPage.vue';
 
-const siteUrl = import.meta.env.VITE_SITE_URL || 'https://dangkhoa2004.github.io';
+// Include the repository subpath: this is a GitHub Pages project site, not a
+// user site at the account-domain root.
+const siteUrl = import.meta.env.VITE_SITE_URL || 'https://dangkhoa2004.github.io/CuaHangHoangNhan/';
+const siteOrigin = new URL(siteUrl).origin;
+const siteBaseUrl = new URL(import.meta.env.BASE_URL, siteOrigin);
 const defaultTitle = 'Gạch men Hoàng Nhân | Gạch ốp lát & Vật liệu xây dựng Hải Phòng';
 const defaultDescription = 'Gạch men Hoàng Nhân cung cấp gạch ốp lát và vật liệu xây dựng tuyển chọn cho nhà ở, công trình và dự án tại Hải Phòng cùng các tỉnh thành.';
-const socialImage = `${siteUrl}/og-hoangnhan.png`;
+const socialImage = new URL('og-hoangnhan.png', siteBaseUrl).toString();
 
 const router = createRouter({
   // Keep Vue Router mounted under the GitHub Pages project path when deployed.
@@ -60,7 +64,7 @@ function setMeta(selector: string, attribute: 'name' | 'property', key: string, 
 router.afterEach((to) => {
   const title = String(to.meta.title || defaultTitle);
   const description = String(to.meta.description || defaultDescription);
-  const canonicalUrl = new URL(`${import.meta.env.BASE_URL}${to.path.replace(/^\//, '')}`, siteUrl).toString();
+  const canonicalUrl = new URL(to.path.replace(/^\/+/, ''), siteBaseUrl).toString();
   const robots = String(to.meta.robots || 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
   const type = String(to.meta.ogType || 'website');
 
