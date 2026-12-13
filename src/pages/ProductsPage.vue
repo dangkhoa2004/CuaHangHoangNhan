@@ -17,18 +17,26 @@ const sort = ref('featured');
 const filtersOpen = ref(false);
 const listingSection = ref<HTMLElement | null>(null);
 
+// Collection titles are written in capitals ("GẠCH LÁT NỀN"); show them as "Gạch lát nền".
+function sentenceCase(value: string) {
+  const lower = value.toLocaleLowerCase('vi');
+  return lower.charAt(0).toLocaleUpperCase('vi') + lower.slice(1);
+}
+
 const categories = [
   { title: 'Tất cả sản phẩm', value: '', image: collections[0].image },
-  ...collections.map((item) => ({ title: item.title.replace('GẠCH ', ''), value: item.title.replace('GẠCH ', 'Gạch '), image: item.image })),
+  ...collections.map((item) => ({ title: item.title.replace('GẠCH ', ''), value: sentenceCase(item.title), image: item.image })),
 ];
 const sizes = computed(() => [...new Set(inventory.map((product) => product.sizeLabel).filter(Boolean))] as string[]);
+// Only offer surfaces that products actually have, so the filter never leads to an empty list.
+const surfaces = computed(() => [...new Set(inventory.map((product) => product.surfaceType).filter(Boolean))] as string[]);
 const patterns = computed(() => [...new Set(inventory.map((product) => product.patternType).filter(Boolean))] as string[]);
 const filtered = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('vi');
   const result = inventory.filter((product) =>
     (!category.value || product.categoryLabel?.toLocaleLowerCase('vi') === category.value.toLocaleLowerCase('vi')) &&
     (!size.value || product.sizeLabel === size.value) &&
-    (!surface.value || (product.surfaceType || '').toLocaleLowerCase('vi').includes(surface.value.toLocaleLowerCase('vi'))) &&
+    (!surface.value || !surfaces.value.length || (product.surfaceType || '').toLocaleLowerCase('vi').includes(surface.value.toLocaleLowerCase('vi'))) &&
     (!pattern.value || (product.patternType || '').toLocaleLowerCase('vi').includes(pattern.value.toLocaleLowerCase('vi'))) &&
     (!query || `${product.name} ${product.sku} ${product.patternType} ${product.categoryLabel}`.toLocaleLowerCase('vi').includes(query)),
   );
@@ -74,7 +82,7 @@ function selectCategory(value: string) {
           <div class="filter-title"><h3>BỘ LỌC</h3><button v-if="activeCount" @click="resetFilters">Xóa tất cả</button></div>
           <label>Loại gạch<select v-model="category"><option value="">Tất cả loại gạch</option><option v-for="item in categories.slice(1)" :key="item.value" :value="item.value">{{ item.value }}</option></select></label>
           <label>Kích thước<select v-model="size"><option value="">Tất cả kích thước</option><option v-for="item in sizes" :key="item" :value="item">{{ item }} cm</option></select></label>
-          <label>Bề mặt<select v-model="surface"><option value="">Tất cả bề mặt</option><option value="Nhám">Nhám chống trơn</option><option value="Bóng">Bóng kính</option><option value="Mờ">Mờ mịn</option></select></label>
+          <label v-if="surfaces.length">Bề mặt<select v-model="surface"><option value="">Tất cả bề mặt</option><option v-for="item in surfaces" :key="item" :value="item">{{ item }}</option></select></label>
           <label>Hệ vân<select v-model="pattern"><option value="">Tất cả hệ vân</option><option v-for="item in patterns" :key="item" :value="item">{{ item }}</option></select></label>
           <button class="filter-reset" @click="resetFilters">ĐẶT LẠI BỘ LỌC</button>
         </aside>
