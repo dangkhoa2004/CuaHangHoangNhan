@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { computed } from 'vue';
 import { products } from '../data';
@@ -12,12 +12,16 @@ const scrolled = ref(false);
 const menuOpen = ref(false);
 const update = () => { scrolled.value = window.scrollY > 32; };
 onMounted(() => window.addEventListener('scroll', update, { passive: true }));
-onUnmounted(() => window.removeEventListener('scroll', update));
+watch(menuOpen, (open) => document.documentElement.classList.toggle('mobile-menu-open', open));
+onUnmounted(() => {
+  window.removeEventListener('scroll', update);
+  document.documentElement.classList.remove('mobile-menu-open');
+});
 </script>
 
 <template>
   <div class="utility"><RouterLink to="/catalog">CATALOG</RouterLink><a class="utility-phone" href="tel:0934219292">HOTLINE <b>0934 219 292</b></a><RouterLink to="/san-pham" aria-label="Tìm kiếm"><font-awesome-icon class="ui-icon" icon="magnifying-glass" aria-hidden="true" /></RouterLink><RouterLink to="/lien-he">BÁO GIÁ <font-awesome-icon class="ui-icon" icon="arrow-up-right-from-square" aria-hidden="true" /></RouterLink></div>
-  <header class="site-header" :class="{ scrolled, solid: solidHeader }">
+  <header class="site-header" :class="{ scrolled, solid: solidHeader }" @keydown.esc="menuOpen = false">
     <RouterLink class="brand-lockup" to="/" aria-label="Gạch men Hoàng Nhân trang chủ"><img :src="`${assetBase}img/logo_hoangnhan_transparent.png`" alt="" /><span class="brand-lockup-copy"><strong>HOÀNG NHÂN</strong><small>GẠCH MEN &amp; VẬT LIỆU XÂY DỰNG</small></span></RouterLink>
     <button class="menu-toggle" :aria-label="menuOpen ? 'Đóng menu' : 'Mở menu'" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen"><font-awesome-icon class="ui-icon" :icon="menuOpen ? 'xmark' : 'bars'" aria-hidden="true" /></button>
     <nav class="main-nav" :class="{ open: menuOpen }" aria-label="Điều hướng chính">
