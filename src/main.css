@@ -214,16 +214,38 @@ html { scroll-behavior: smooth; }
 @media(max-width:900px) { .catalog-intro { grid-template-columns:1fr 1fr; gap:24px; } .catalog-call { grid-column:1/-1; } .catalog-categories { padding-inline:6%; } .catalog-listing { padding-inline:6%; } .catalog-layout { grid-template-columns:180px minmax(0,1fr); gap:20px; } .catalog-results .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .catalog-page>.page-hero { min-height:350px; padding:150px 6% 55px; } .catalog-page>.page-hero h1 { font-size:34px; } .catalog-intro { grid-template-columns:1fr; padding:55px 6%; gap:18px; } .catalog-intro h2 { font-size:31px; } .catalog-intro>p { font-size:12px; } .catalog-call { grid-column:auto; } .catalog-categories { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:28px 5% 45px; } .category-tile { height:112px; padding:12px; } .category-tile span { font-size:8px; } .catalog-listing { padding:50px 5% 70px; } .catalog-listing-heading { display:block; margin-bottom:20px; } .catalog-listing-heading h2 { font-size:29px; } .catalog-listing-heading>p { margin-top:8px; text-align:left; } .catalog-toolbar { flex-wrap:wrap; gap:8px 12px; } .catalog-search { order:0; flex-basis:100%; border-bottom:1px solid #ddd; } .catalog-search input { font-size:12px; } .filter-toggle { display:flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid #ddd; background:#fff; font:inherit; font-size:10px; } .filter-toggle span { display:grid; width:17px; height:17px; place-items:center; border-radius:50%; background:#292929; color:#fff; font-size:9px; } .catalog-sort { margin-left:auto; gap:5px; } .catalog-sort>span { display:none; } .catalog-sort select { padding:9px 23px 9px 8px; } .catalog-layout { display:block; padding-top:14px; } .catalog-filters { display:none; position:static; margin-bottom:18px; } .catalog-filters.open { display:block; } .catalog-results .product-grid { gap:24px 10px; } .catalog-results .product-photo { aspect-ratio:3/4; } .result-summary { font-size:9px; } .catalog-advice { display:grid; padding:50px 6%; gap:20px; } .catalog-advice h2 { font-size:28px; } .catalog-advice .button { justify-self:start; } }
 
-/* Consistent native scrollbar styling, including Chromium/WebKit browsers. */
-html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
-::-webkit-scrollbar { width:9px; height:7px; }
-::-webkit-scrollbar-track { background:#eeeDEA; }
-::-webkit-scrollbar-thumb { border:2px solid #eeeDEA; border-radius:999px; background:#a59b92; }
-::-webkit-scrollbar-thumb:hover { background:#746a62; }
-.collection-slider,.projects-section .project-slider,.journal .journal-slider { scrollbar-width:thin; scrollbar-color:#a59b92 #444; }
+/* Match browser and nested WebKit scrollbars to the site's paper and taupe palette. */
+html, body { scrollbar-width:thin; scrollbar-color:#a59b92 #e8e3dd; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width:12px; height:10px; background:#e8e3dd; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, *::-webkit-scrollbar-track {
+  background:rgba(26,26,26,.97) !important;
+}
+html::-webkit-scrollbar-track-piece, body::-webkit-scrollbar-track-piece, *::-webkit-scrollbar-track-piece { background:#e8e3dd !important; }
+html::-webkit-scrollbar-button, body::-webkit-scrollbar-button, *::-webkit-scrollbar-button {
+  display:none !important;
+  width:0;
+  height:0;
+  background:transparent;
+}
+html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner, *::-webkit-scrollbar-corner { background:#e8e3dd !important; }
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb {
+  background:rgba(26,26,26,.97);
+}
+html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover, *::-webkit-scrollbar-thumb:hover { background:#746a62; }
+/* Let Chromium/WebKit use the explicit pseudo-element colors above. */
+@supports selector(::-webkit-scrollbar) {
+  html, body { scrollbar-color:auto; scrollbar-width:auto; }
+}
+.collection-slider::-webkit-scrollbar-track,
+.projects-section .project-slider::-webkit-scrollbar-track,
+.journal .journal-slider::-webkit-scrollbar-track,
+.collection-slider::-webkit-scrollbar-track-piece,
+.projects-section .project-slider::-webkit-scrollbar-track-piece,
+.journal .journal-slider::-webkit-scrollbar-track-piece { background:var(--charcoal) !important; }
+.collection-slider,.projects-section .project-slider,.journal .journal-slider { scrollbar-width:thin; scrollbar-color:var(--taupe) var(--charcoal); }
 .collection-slider::-webkit-scrollbar,.projects-section .project-slider::-webkit-scrollbar,.journal .journal-slider::-webkit-scrollbar { display:block; height:5px; }
-.collection-slider::-webkit-scrollbar-track,.projects-section .project-slider::-webkit-scrollbar-track,.journal .journal-slider::-webkit-scrollbar-track { background:#444; }
-.collection-slider::-webkit-scrollbar-thumb,.projects-section .project-slider::-webkit-scrollbar-thumb,.journal .journal-slider::-webkit-scrollbar-thumb { border:0; border-radius:9px; background:#b5aaa0; }
+.collection-slider::-webkit-scrollbar-track,.projects-section .project-slider::-webkit-scrollbar-track,.journal .journal-slider::-webkit-scrollbar-track { background:var(--charcoal); }
+.collection-slider::-webkit-scrollbar-thumb,.projects-section .project-slider::-webkit-scrollbar-thumb,.journal .journal-slider::-webkit-scrollbar-thumb { border:0; border-radius:9px; background:var(--taupe); }
 
 /* Product area calculator */
 .area-calculator { margin-top:38px; padding:25px; border:1px solid #e5e1dc; background:linear-gradient(145deg,#faf9f7,#f1efec); }
@@ -548,31 +570,37 @@ html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
   letter-spacing: .03em;
 }
 
-/* Fill the mobile viewport with evenly sized navigation rows. */
+/* Keep mobile navigation compact while allowing it to scroll on short screens. */
 @media (max-width: 760px) {
   .site-header { --mobile-menu-top: 102px; }
   .site-header.scrolled { --mobile-menu-top: 64px; }
+  .site-header.menu-open { background:#1a1a1a; }
+  .site-header.menu-open:not(.scrolled) { position:fixed; top:30px; }
   .site-header .main-nav.open {
-    position: fixed;
-    inset: var(--mobile-menu-top) 0 0;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    bottom: auto;
+    left: 0;
     z-index: 19;
-    display: grid;
-    width: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     height: auto;
-    max-height: none;
-    grid-template-rows: repeat(7, minmax(48px, 1fr));
-    align-content: stretch;
+    max-height: calc(100dvh - var(--mobile-menu-top));
+    align-items: stretch;
     gap: 0;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 8px 6% max(18px, env(safe-area-inset-bottom));
+    padding: 8px 6% 16px;
     background: #1a1a1a;
+    box-shadow: 0 18px 30px #0005;
   }
   .site-header .main-nav.open > a,
   .site-header .main-nav.open > .nav-products {
     display: flex;
-    min-height: 0;
+    flex: 0 0 56px;
     align-items: center;
     padding: 0;
     border-top: 1px solid #ffffff22;
@@ -585,8 +613,8 @@ html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
     padding: 0;
   }
   .site-header .main-nav.open > .nav-products .mega { display: none !important; }
-  html.mobile-menu-open,
-  html.mobile-menu-open body { overflow: hidden; }
+  .site-header .main-nav.open > :last-child { border-bottom: 1px solid #ffffff22; }
+  html.mobile-menu-open .floating-contact { display:none; }
 }
 
 /* Project and collection archive pages */
