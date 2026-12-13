@@ -1,8 +1,9 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router';
 import SiteLayout from './layouts/SiteLayout.vue';
 import HomePage from './pages/HomePage.vue';
 import ProductsPage from './pages/ProductsPage.vue';
 import ProductDetailPage from './pages/ProductDetailPage.vue';
+import ComparePage from './pages/ComparePage.vue';
 import CollectionsPage from './pages/CollectionsPage.vue';
 import CollectionDetailPage from './pages/CollectionDetailPage.vue';
 import ProjectsPage from './pages/ProjectsPage.vue';
@@ -14,6 +15,7 @@ import CatalogPage from './pages/CatalogPage.vue';
 import ContactPage from './pages/ContactPage.vue';
 import NotFoundPage from './pages/NotFoundPage.vue';
 import { collections, posts, products, projects } from './data';
+import { pages } from './seo';
 
 // Detail routes only accept slugs that exist; anything else shows the 404 page
 // instead of silently falling back to the first item.
@@ -32,7 +34,7 @@ const router = createRouter({
   // Keep Vue Router mounted under the GitHub Pages project path when deployed.
   // Without this, opening the project root after leaving a nested route can
   // resolve routes and static assets against the account domain root.
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: typeof window === 'undefined' ? createMemoryHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
@@ -40,6 +42,7 @@ const router = createRouter({
       children: [
         { path: '', component: HomePage, meta: { title: defaultTitle, description: defaultDescription } },
         { path: 'san-pham', component: ProductsPage, meta: { title: 'Gạch ốp lát cao cấp | Sản phẩm Hoàng Nhân', description: 'Khám phá các mẫu gạch lát nền, gạch ốp tường, gạch sân và gạch trang trí được tuyển chọn tại Gạch men Hoàng Nhân.' } },
+        { path: 'so-sanh', component: ComparePage, meta: { title: 'So sánh gạch ốp lát | Gạch men Hoàng Nhân', description: 'So sánh kích thước, hệ vân, bề mặt và thông tin kỹ thuật của các mẫu gạch tại Gạch men Hoàng Nhân.' } },
         { path: 'san-pham/:slug', component: ProductDetailPage, meta: { slugExists: slugExists(products), title: 'Chi tiết sản phẩm gạch ốp lát | Hoàng Nhân', description: 'Xem hình ảnh, kích thước, bề mặt và thông số sản phẩm gạch ốp lát. Liên hệ Hoàng Nhân để được tư vấn và nhận báo giá.' } },
         { path: 'bo-suu-tap', component: CollectionsPage, meta: { title: 'Bộ sưu tập gạch ốp lát | Hoàng Nhân', description: 'Khám phá bộ sưu tập gạch ốp lát Hoàng Nhân với nhiều sắc độ, kích thước và bề mặt cho từng phong cách kiến trúc.' } },
         { path: 'bo-suu-tap/:slug', component: CollectionDetailPage, meta: { slugExists: slugExists(collections), title: 'Chi tiết bộ sưu tập gạch | Hoàng Nhân', description: 'Khám phá các mẫu gạch trong bộ sưu tập Hoàng Nhân và tìm cảm hứng hoàn thiện không gian sống.' } },
@@ -75,11 +78,14 @@ function setMeta(selector: string, attribute: 'name' | 'property', key: string, 
 }
 
 router.afterEach((to) => {
-  const title = String(to.meta.title || defaultTitle);
-  const description = String(to.meta.description || defaultDescription);
-  const canonicalUrl = new URL(to.path.replace(/^\/+/, ''), siteBaseUrl).toString();
+  if (typeof document === 'undefined') return;
+  const page = pages.find((item) => item.path === to.path.replace(/\/$/, '') || (item.path === '/' && to.path === '/'));
+  const title = String(page?.title || to.meta.title || defaultTitle);
+  const description = String(page?.description || to.meta.description || defaultDescription);
+  const canonicalUrl = new URL(to.path === '/' ? '' : `${to.path.replace(/^\/+|\/+$/g, '')}/`, siteBaseUrl).toString();
   const robots = String(to.meta.robots || 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
-  const type = String(to.meta.ogType || 'website');
+  const type = String(page?.type || to.meta.ogType || 'website');
+  const image = page?.image || socialImage;
 
   document.documentElement.lang = 'vi';
   document.title = title;
@@ -91,11 +97,11 @@ router.afterEach((to) => {
   setMeta('meta[property="og:title"]', 'property', 'og:title', title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-  setMeta('meta[property="og:image"]', 'property', 'og:image', socialImage);
-  setMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', socialImage);
+  setMeta('meta[property="og:image"]', 'property', 'og:image', image);
+  setMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', image);
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', socialImage);
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {

@@ -1,0 +1,30 @@
+.product-gallery { min-width:0; }
+.detail-image-trigger { position:relative; display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; }
+.detail-image-trigger .detail-image { pointer-events:none; }
+.detail-media figcaption { pointer-events:none; }
+.detail-zoom-hint { position:absolute; top:20px; right:20px; display:inline-flex; align-items:center; gap:9px; padding:10px 12px; background:#1a1a1ad9; color:white; font-size:9px; font-weight:600; letter-spacing:.08em; transition:background .25s,transform .25s; }
+.detail-image-trigger:hover .detail-zoom-hint,.detail-image-trigger:focus-visible .detail-zoom-hint { transform:translateY(-2px); background:#1a1a1a; }
+.detail-image-trigger:focus-visible,.product-gallery-thumbs button:focus-visible,.product-lightbox button:focus-visible { outline:2px solid #d0ad8d; outline-offset:3px; }
+.product-gallery-thumbs { display:flex; gap:9px; margin-top:10px; overflow-x:auto; }
+.product-gallery-thumbs button { flex:0 0 75px; height:75px; padding:0; border:2px solid transparent; background:#eee; opacity:.7; cursor:pointer; transition:opacity .2s,border-color .2s; }
+.product-gallery-thumbs button:hover,.product-gallery-thumbs button.active { border-color:#a59b92; opacity:1; }
+.product-gallery-thumbs img { display:block; width:100%; height:100%; object-fit:cover; }
+.product-lightbox { position:fixed; z-index:100; inset:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-width:0; min-height:0; padding:20px clamp(14px,3vw,48px); background:#141414f5; color:white; backdrop-filter:blur(12px); }
+.product-lightbox-enter-active,.product-lightbox-leave-active { transition:opacity .28s ease; }
+.product-lightbox-enter-from,.product-lightbox-leave-to { opacity:0; }
+.product-lightbox-top,.product-lightbox-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; }
+.product-lightbox-top > span { font-size:13px; font-weight:600; letter-spacing:.08em; }
+.product-lightbox-top small { margin-left:12px; color:#aa9b8d; font-size:10px; font-weight:400; }
+.product-lightbox-top > button { display:grid; width:42px; height:42px; place-items:center; border:1px solid #ffffff5e; border-radius:50%; background:#ffffff12; color:#fff; font-size:17px; cursor:pointer; transition:background .2s; }
+.product-lightbox-top > button:hover,.product-lightbox-arrow:hover { background:#ffffff35; }
+.product-lightbox-view { position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; overflow:hidden; padding:12px clamp(0px,5vw,90px); touch-action:pan-y; }
+.product-lightbox-view > img { display:block; flex:0 1 auto; width:auto; height:auto; max-width:100%; max-height:calc(100dvh - 152px); object-fit:contain; }
+.product-gallery-image-enter-active,.product-gallery-image-leave-active { transition:opacity .25s ease,transform .25s ease; }
+.product-gallery-image-enter-from { opacity:0; transform:translateX(18px) scale(.99); }
+.product-gallery-image-leave-to { opacity:0; transform:translateX(-18px) scale(.99); }
+.product-lightbox-arrow { position:absolute; z-index:2; top:50%; display:grid; width:48px; height:48px; place-items:center; transform:translateY(-50%); border:1px solid #ffffff69; border-radius:50%; background:#1a1a1a99; color:#fff; font-size:16px; cursor:pointer; transition:background .2s; }
+.product-lightbox-arrow.previous { left:0; }
+.product-lightbox-arrow.next { right:0; }
+.product-lightbox-bottom { color:#bdb3aa; font-size:9px; font-weight:500; letter-spacing:.12em; }
+@media(max-width:760px) { .detail-zoom-hint { top:12px; right:12px; padding:8px 10px; font-size:8px; } .product-lightbox { padding:10px 12px; } .product-lightbox-top > span { font-size:10px; } .product-lightbox-top small { display:block; margin:3px 0 0; } .product-lightbox-view { padding:10px 0; } .product-lightbox-view > img { max-height:calc(100dvh - 128px); } .product-lightbox-arrow { width:38px; height:38px; background:#1a1a1ab8; } .product-lightbox-arrow.previous { left:5px; } .product-lightbox-arrow.next { right:5px; } .product-gallery-thumbs button { flex-basis:58px; height:58px; } }
+@media(prefers-reduced-motion:reduce) { .product-gallery-image-enter-active,.product-gallery-image-leave-active,.product-lightbox-enter-active,.product-lightbox-leave-active { transition:none; } }

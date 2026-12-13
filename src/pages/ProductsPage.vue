@@ -3,6 +3,7 @@ import { computed, nextTick, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import PageHero from '../components/PageHero.vue';
 import ProductGrid from '../components/ProductGrid.vue';
+import FilterSelect from '../components/FilterSelect.vue';
 import { collections, products } from '../data';
 import type { ProductItem } from '../types';
 
@@ -74,16 +75,16 @@ function selectCategory(value: string) {
       <div class="catalog-toolbar">
         <label class="catalog-search"><font-awesome-icon class="ui-icon" icon="magnifying-glass" aria-hidden="true"/><input v-model="search" type="search" placeholder="Tìm tên gạch, mã sản phẩm…" aria-label="Tìm sản phẩm"/></label>
         <button class="filter-toggle" @click="filtersOpen = !filtersOpen"><font-awesome-icon class="ui-icon" icon="sliders" aria-hidden="true"/> Bộ lọc <span v-if="activeCount">{{ activeCount }}</span></button>
-        <label class="catalog-sort"><span>SẮP XẾP</span><select v-model="sort"><option value="featured">Nổi bật</option><option value="name">Tên A–Z</option><option value="size">Kích thước</option></select></label>
+        <div class="catalog-sort"><span>SẮP XẾP</span><FilterSelect v-model="sort" label="Sắp xếp" :options="[{ value: 'featured', label: 'Nổi bật' }, { value: 'name', label: 'Tên A–Z' }, { value: 'size', label: 'Kích thước' }]" /></div>
       </div>
 
       <div class="catalog-layout">
         <aside class="catalog-filters" :class="{ open: filtersOpen }">
           <div class="filter-title"><h3>BỘ LỌC</h3><button v-if="activeCount" @click="resetFilters">Xóa tất cả</button></div>
-          <label>Loại gạch<select v-model="category"><option value="">Tất cả loại gạch</option><option v-for="item in categories.slice(1)" :key="item.value" :value="item.value">{{ item.value }}</option></select></label>
-          <label>Kích thước<select v-model="size"><option value="">Tất cả kích thước</option><option v-for="item in sizes" :key="item" :value="item">{{ item }} cm</option></select></label>
-          <label v-if="surfaces.length">Bề mặt<select v-model="surface"><option value="">Tất cả bề mặt</option><option v-for="item in surfaces" :key="item" :value="item">{{ item }}</option></select></label>
-          <label>Hệ vân<select v-model="pattern"><option value="">Tất cả hệ vân</option><option v-for="item in patterns" :key="item" :value="item">{{ item }}</option></select></label>
+          <div class="catalog-filter-field"><span>Loại gạch</span><FilterSelect v-model="category" label="Loại gạch" :options="[{ value: '', label: 'Tất cả loại gạch' }, ...categories.slice(1).map((item) => ({ value: item.value, label: item.value }))]" /></div>
+          <div class="catalog-filter-field"><span>Kích thước</span><FilterSelect v-model="size" label="Kích thước" :options="[{ value: '', label: 'Tất cả kích thước' }, ...sizes.map((item) => ({ value: item, label: `${item} cm` }))]" /></div>
+          <div v-if="surfaces.length" class="catalog-filter-field"><span>Bề mặt</span><FilterSelect v-model="surface" label="Bề mặt" :options="[{ value: '', label: 'Tất cả bề mặt' }, ...surfaces.map((item) => ({ value: item, label: item }))]" /></div>
+          <div class="catalog-filter-field"><span>Hệ vân</span><FilterSelect v-model="pattern" label="Hệ vân" :options="[{ value: '', label: 'Tất cả hệ vân' }, ...patterns.map((item) => ({ value: item, label: item }))]" /></div>
           <button class="filter-reset" @click="resetFilters">ĐẶT LẠI BỘ LỌC</button>
         </aside>
 

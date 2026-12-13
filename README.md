@@ -49,7 +49,9 @@ location / {
 
 ## SEO
 
-Metadata theo route nằm trong `src/router.ts`. Metadata mặc định, Open Graph, JSON-LD, favicon, manifest, robots và sitemap nằm trong `index.html` và `public/`. Đây là SPA nên metadata route được cập nhật sau khi JavaScript chạy; cần prerender hoặc SSR/SSG nếu muốn HTML SEO riêng cho từng route.
+`npm run build` tạo HTML tĩnh cho các trang danh mục và trang chi tiết từ `src/seo.ts`, cùng `dist/sitemap.xml` và `dist/robots.txt`. Mỗi trang có title, description, canonical và Open Graph riêng ngay trong HTML; trang sản phẩm và bài viết có thêm JSON-LD. Vue tiếp tục xử lý điều hướng phía trình duyệt sau khi tải trang. Cập nhật danh sách SEO trong `src/seo.ts` khi thêm loại trang mới.
+
+Chạy `npm run lint`, `npm test` và `npm run test:e2e` để kiểm tra mã, phép tính và các luồng cơ bản trên Chromium. Kiểm thử trình duyệt cần chạy sau khi build với `GITHUB_PAGES=true` (PowerShell: `$env:GITHUB_PAGES='true'; npm run build`) và cài Chromium bằng `npx playwright install chromium`.
 
 ## GitHub Pages
 
@@ -68,4 +70,4 @@ Khi chưa cấu hình hoặc gửi không thành công, form sao chép nội dun
 
 ## Định mức thùng gạch
 
-Máy tính trên trang chi tiết sản phẩm dùng định mức tham khảo theo kích thước. Để dùng đúng số trên bao bì, thêm `boxCoverage` (m²/thùng) cho sản phẩm trong `src/data.ts`.
+Máy tính ước lượng số viên theo kích thước danh nghĩa và phần trăm hao hụt. Số thùng chỉ xuất hiện khi người dùng nhập định mức m²/thùng trên bao bì hoặc sản phẩm có `boxCoverage` đã xác minh trong `src/data.ts`. Cần đối chiếu quy cách và hao hụt thực tế trước khi đặt hàng.

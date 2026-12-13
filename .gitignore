@@ -3,5 +3,6 @@ deploy/.env
 data/
 
 dist/
+test-results/
 *.tsbuildinfo
 

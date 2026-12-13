@@ -2,26 +2,21 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import ProductGrid from '../components/ProductGrid.vue';
+import ProductGallery from '../components/ProductGallery.vue';
 import { products } from '../data';
 import type { ProductItem } from '../types';
+import { requiredUnits, tileArea } from '../lib/area';
+import { useCompare, MAX_COMPARE_PRODUCTS } from '../lib/compare';
 
 const route = useRoute();
+const { count: compareCount, isSelected, toggle } = useCompare();
 const product = computed<ProductItem>(() => products.find((item) => item.slug === route.params.slug) || products[0]);
 const area = ref<number | null>(null);
 const wastePercent = ref(5);
-// Common box coverage (m² per box) by tile size. These are reference values;
-// set boxCoverage on a product in data.ts to use the figure printed on its box.
-const defaultBoxCoverage: Record<string, number> = { '30x60': 1.44, '60x60': 1.44, '60x120': 1.44, '80x80': 1.92, '120x120': 2.88 };
-const tileArea = computed(() => {
-  const match = product.value.sizeLabel?.match(/^(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)$/i);
-  if (!match) return null;
-  return (Number(match[1].replace(',', '.')) * Number(match[2].replace(',', '.'))) / 10000;
-});
-const coveragePerBox = computed(() => product.value.boxCoverage ?? defaultBoxCoverage[product.value.sizeLabel || ''] ?? null);
-// Area to order, including the extra for cuts and breakage.
-const areaWithWaste = computed(() => area.value && area.value > 0 ? area.value * (1 + wastePercent.value / 100) : null);
-const tiles = computed(() => areaWithWaste.value && tileArea.value ? Math.ceil(areaWithWaste.value / tileArea.value - 1e-9) : null);
-const boxes = computed(() => areaWithWaste.value && coveragePerBox.value ? Math.ceil(areaWithWaste.value / coveragePerBox.value - 1e-9) : null);
+const enteredBoxCoverage = ref<number | null>(null);
+const coveragePerBox = computed(() => enteredBoxCoverage.value || product.value.boxCoverage || null);
+const tiles = computed(() => requiredUnits(area.value, wastePercent.value, tileArea(product.value.sizeLabel)));
+const boxes = computed(() => requiredUnits(area.value, wastePercent.value, coveragePerBox.value));
 const surfaceLabel = computed(() => product.value.surfaceType || 'Đang cập nhật');
 const originLabel = computed(() => product.value.origin || 'Chọn lọc quốc tế');
 const application = computed(() => {
@@ -42,7 +37,7 @@ function adjustArea(amount: number) {
   area.value = Math.max(0, Math.round(((area.value || 0) + amount) * 10) / 10);
 }
 
-watch(() => route.params.slug, () => { area.value = null; });
+watch(() => route.params.slug, () => { area.value = null; enteredBoxCoverage.value = null; });
 </script>
 
 <template>
@@ -51,10 +46,7 @@ watch(() => route.params.slug, () => { area.value = null; });
       <div class="breadcrumbs"><RouterLink to="/">TRANG CHỦ</RouterLink>　/　<RouterLink to="/san-pham">SẢN PHẨM</RouterLink>　/　{{ product.name }}</div>
 
       <div class="detail-grid">
-        <figure class="detail-media">
-          <img class="detail-image" :src="product.image" :alt="`Phối cảnh tham khảo mẫu gạch ${product.name}`" />
-          <figcaption><span>{{ product.sku }} <i></i> {{ product.categoryLabel }}</span><span>PHỐI CẢNH THAM KHẢO</span></figcaption>
-        </figure>
+        <ProductGallery :key="product.slug" :product="product" />
 
         <div class="detail-copy">
           <p class="eyebrow">{{ product.sku }}　·　BỘ SƯU TẬP 2026</p>
@@ -73,6 +65,7 @@ watch(() => route.params.slug, () => { area.value = null; });
           <div class="detail-actions">
             <a class="button button-dark" href="tel:0934219292">NHẬN BÁO GIÁ <font-awesome-icon class="ui-icon" icon="phone" aria-hidden="true" /></a>
             <RouterLink class="button" to="/lien-he">ĐẶT LỊCH XEM MẪU</RouterLink>
+            <button type="button" class="detail-compare-button" :class="{ selected: isSelected(product.slug) }" :aria-pressed="isSelected(product.slug)" :disabled="compareCount >= MAX_COMPARE_PRODUCTS && !isSelected(product.slug)" @click="toggle(product.slug)"><font-awesome-icon :icon="isSelected(product.slug) ? 'check' : 'scale-balanced'" aria-hidden="true" /> {{ isSelected(product.slug) ? 'ĐÃ THÊM SO SÁNH' : 'THÊM VÀO SO SÁNH' }}</button>
           </div>
 
           <section class="area-calculator" aria-labelledby="area-calculator-title">
@@ -84,8 +77,9 @@ watch(() => route.params.slug, () => { area.value = null; });
               <button type="button" aria-label="Tăng diện tích 0,1 m²" @click="adjustArea(0.1)">+</button>
             </div>
             <label class="area-waste">HAO HỤT<select v-model.number="wastePercent"><option :value="5">5% · lát thẳng</option><option :value="10">10% · lát chéo, nhiều góc cắt</option><option :value="0">Không cộng hao hụt</option></select></label>
-            <div class="area-result"><div><span>SỐ LƯỢNG THAM KHẢO</span><p v-if="coveragePerBox">Định mức tham khảo {{ coveragePerBox.toFixed(2) }} m² / thùng<template v-if="tiles"> · khoảng {{ tiles }} viên</template></p><p v-else>Quy cách thùng của khổ {{ product.sizeLabel || 'này' }}: liên hệ để xác nhận số viên mỗi thùng</p></div><strong v-if="coveragePerBox">{{ boxes ?? '—' }} <small>thùng</small></strong><strong v-else>{{ tiles ?? '—' }} <small>viên</small></strong></div>
-            <p class="area-disclaimer">Kết quả tham khảo; vui lòng xác nhận định mức trên bao bì thực tế trước khi đặt hàng.</p>
+            <label class="area-box-coverage">M² / THÙNG TRÊN BAO BÌ<input v-model.number="enteredBoxCoverage" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Nhập định mức thực tế" /></label>
+            <div class="area-result"><div><span>SỐ LƯỢNG THAM KHẢO</span><p v-if="coveragePerBox">Theo {{ coveragePerBox }} m² / thùng<template v-if="tiles"> · khoảng {{ tiles }} viên</template></p><p v-else>Khoảng {{ tiles ?? '—' }} viên theo kích thước {{ product.sizeLabel || 'chưa xác định' }}. Nhập định mức trên bao bì để tính số thùng.</p></div><strong v-if="boxes">{{ boxes }} <small>thùng</small></strong><strong v-else>{{ tiles ?? '—' }} <small>viên</small></strong></div>
+            <p class="area-disclaimer">Số viên chỉ tính theo diện tích danh nghĩa. Kiểm tra kích thước, quy cách đóng gói và hao hụt thực tế trước khi đặt hàng.</p>
           </section>
         </div>
       </div>
