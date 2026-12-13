@@ -12,6 +12,12 @@ import BlogDetailPage from './pages/BlogDetailPage.vue';
 import ShowroomPage from './pages/ShowroomPage.vue';
 import CatalogPage from './pages/CatalogPage.vue';
 import ContactPage from './pages/ContactPage.vue';
+import NotFoundPage from './pages/NotFoundPage.vue';
+import { collections, posts, products, projects } from './data';
+
+// Detail routes only accept slugs that exist; anything else shows the 404 page
+// instead of silently falling back to the first item.
+const slugExists = (items: { slug?: string }[]) => (slug: string) => items.some((item) => item.slug === slug);
 
 // Include the repository subpath: this is a GitHub Pages project site, not a
 // user site at the account-domain root.
@@ -34,21 +40,28 @@ const router = createRouter({
       children: [
         { path: '', component: HomePage, meta: { title: defaultTitle, description: defaultDescription } },
         { path: 'san-pham', component: ProductsPage, meta: { title: 'Gạch ốp lát cao cấp | Sản phẩm Hoàng Nhân', description: 'Khám phá các mẫu gạch lát nền, gạch ốp tường, gạch sân và gạch trang trí được tuyển chọn tại Gạch men Hoàng Nhân.' } },
-        { path: 'san-pham/:slug', component: ProductDetailPage, meta: { title: 'Chi tiết sản phẩm gạch ốp lát | Hoàng Nhân', description: 'Xem hình ảnh, kích thước, bề mặt và thông số sản phẩm gạch ốp lát. Liên hệ Hoàng Nhân để được tư vấn và nhận báo giá.' } },
+        { path: 'san-pham/:slug', component: ProductDetailPage, meta: { slugExists: slugExists(products), title: 'Chi tiết sản phẩm gạch ốp lát | Hoàng Nhân', description: 'Xem hình ảnh, kích thước, bề mặt và thông số sản phẩm gạch ốp lát. Liên hệ Hoàng Nhân để được tư vấn và nhận báo giá.' } },
         { path: 'bo-suu-tap', component: CollectionsPage, meta: { title: 'Bộ sưu tập gạch ốp lát | Hoàng Nhân', description: 'Khám phá bộ sưu tập gạch ốp lát Hoàng Nhân với nhiều sắc độ, kích thước và bề mặt cho từng phong cách kiến trúc.' } },
-        { path: 'bo-suu-tap/:slug', component: CollectionDetailPage, meta: { title: 'Chi tiết bộ sưu tập gạch | Hoàng Nhân', description: 'Khám phá các mẫu gạch trong bộ sưu tập Hoàng Nhân và tìm cảm hứng hoàn thiện không gian sống.' } },
+        { path: 'bo-suu-tap/:slug', component: CollectionDetailPage, meta: { slugExists: slugExists(collections), title: 'Chi tiết bộ sưu tập gạch | Hoàng Nhân', description: 'Khám phá các mẫu gạch trong bộ sưu tập Hoàng Nhân và tìm cảm hứng hoàn thiện không gian sống.' } },
         { path: 'du-an', component: ProjectsPage, meta: { title: 'Dự án tiêu biểu | Gạch men Hoàng Nhân', description: 'Một số công trình nhà ở, khách sạn và dự án Hoàng Nhân đồng hành tư vấn, tuyển chọn vật liệu hoàn thiện.' } },
-        { path: 'du-an/:slug', component: ProjectDetailPage, meta: { title: 'Chi tiết dự án | Gạch men Hoàng Nhân', description: 'Xem chi tiết công trình và giải pháp vật liệu gạch ốp lát được tuyển chọn cùng Gạch men Hoàng Nhân.' } },
+        { path: 'du-an/:slug', component: ProjectDetailPage, meta: { slugExists: slugExists(projects), title: 'Chi tiết dự án | Gạch men Hoàng Nhân', description: 'Xem chi tiết công trình và giải pháp vật liệu gạch ốp lát được tuyển chọn cùng Gạch men Hoàng Nhân.' } },
         { path: 'blog', component: BlogPage, meta: { title: 'Tin tức & Cẩm nang vật liệu | Hoàng Nhân', description: 'Cập nhật kiến thức chọn gạch, xu hướng vật liệu và cảm hứng thiết kế từ Gạch men Hoàng Nhân.' } },
-        { path: 'blog/:slug', component: BlogDetailPage, meta: { title: 'Cẩm nang vật liệu | Gạch men Hoàng Nhân', description: 'Bài viết tư vấn chọn gạch và vật liệu hoàn thiện cho nhà ở, công trình và dự án.', ogType: 'article' } },
+        { path: 'blog/:slug', component: BlogDetailPage, meta: { slugExists: slugExists(posts), title: 'Cẩm nang vật liệu | Gạch men Hoàng Nhân', description: 'Bài viết tư vấn chọn gạch và vật liệu hoàn thiện cho nhà ở, công trình và dự án.', ogType: 'article' } },
         { path: 'showroom', component: ShowroomPage, meta: { title: 'Showroom gạch ốp lát | Hoàng Nhân Hải Phòng', description: 'Ghé showroom Gạch men Hoàng Nhân để trải nghiệm vật liệu, xem mẫu gạch và nhận tư vấn trực tiếp.' } },
         { path: 'catalog', component: CatalogPage, meta: { title: 'Catalog gạch ốp lát | Gạch men Hoàng Nhân', description: 'Đăng ký nhận catalog và tư vấn các bộ sưu tập gạch ốp lát, vật liệu xây dựng từ Hoàng Nhân.' } },
         { path: 'lien-he', component: ContactPage, meta: { title: 'Liên hệ & tư vấn | Gạch men Hoàng Nhân', description: 'Liên hệ Gạch men Hoàng Nhân để được tư vấn chọn gạch, phối mẫu, tính định mức và nhận báo giá.' } },
-        { path: ':pathMatch(.*)*', redirect: '/' },
+        { path: ':pathMatch(.*)*', name: 'not-found', component: NotFoundPage, meta: { title: 'Không tìm thấy trang | Gạch men Hoàng Nhân', robots: 'noindex,follow' } },
       ],
     },
   ],
   scrollBehavior: () => ({ top: 0 }),
+});
+
+router.beforeEach((to) => {
+  const exists = to.meta.slugExists as ((slug: string) => boolean) | undefined;
+  if (exists && !exists(String(to.params.slug))) {
+    return { name: 'not-found', params: { pathMatch: to.path.split('/').slice(1) }, query: to.query, hash: to.hash };
+  }
 });
 
 function setMeta(selector: string, attribute: 'name' | 'property', key: string, content: string) {

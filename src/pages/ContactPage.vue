@@ -2,20 +2,39 @@
 import { ref } from 'vue';
 import PageHero from '../components/PageHero.vue';
 import QuestionGrid from '../components/QuestionGrid.vue';
+import LeadFallback from '../components/LeadFallback.vue';
 import { questions as fallbackQuestions } from '../data';
+import { copyLead, submitLead, type LeadStatus } from '../lib/lead';
 import type { QuestionItem } from '../types';
 
 const questions = ref<QuestionItem[]>(fallbackQuestions.map(([question, answer]) => ({ question, answer })));
 const form = ref({ fullName: '', phone: '', email: '', note: '' });
 const message = ref('');
+const sending = ref(false);
+const status = ref<LeadStatus | null>(null);
+const sentFields = ref<Record<string, string>>({});
+const copied = ref(false);
 
-function submit() {
-  const subject = encodeURIComponent('Yêu cầu tư vấn vật liệu');
-  const body = encodeURIComponent(
-    `Họ tên: ${form.value.fullName}\nĐiện thoại: ${form.value.phone}\nEmail: ${form.value.email || 'Chưa cung cấp'}\nNhu cầu: ${form.value.note || 'Cần tư vấn thêm'}`,
-  );
-  message.value = 'Đang mở ứng dụng email để bạn gửi yêu cầu.';
-  window.location.href = `mailto:hello@gachmenhoangnhan.vn?subject=${subject}&body=${body}`;
+async function submit() {
+  if (sending.value) return;
+  sending.value = true;
+  message.value = 'Đang gửi yêu cầu…';
+  const fields = {
+    'Họ tên': form.value.fullName.trim(),
+    'Điện thoại': form.value.phone.trim(),
+    Email: form.value.email.trim() || 'Chưa cung cấp',
+    'Nhu cầu': form.value.note.trim() || 'Cần tư vấn thêm',
+  };
+  sentFields.value = fields;
+  status.value = await submitLead(fields);
+  sending.value = false;
+  if (status.value === 'sent') {
+    message.value = 'Cảm ơn bạn, chuyên viên Hoàng Nhân sẽ liên hệ sớm.';
+    form.value = { fullName: '', phone: '', email: '', note: '' };
+    return;
+  }
+  message.value = '';
+  copied.value = await copyLead(fields);
 }
 </script>
 
@@ -88,9 +107,10 @@ function submit() {
               </label>
             </div>
             <div class="contact-form-actions">
-              <button class="button button-dark" type="submit">GỬI YÊU CẦU <font-awesome-icon class="ui-icon" icon="arrow-right" aria-hidden="true" /></button>
+              <button class="button button-dark" type="submit" :disabled="sending">GỬI YÊU CẦU <font-awesome-icon class="ui-icon" icon="arrow-right" aria-hidden="true" /></button>
               <small class="form-message" aria-live="polite">{{ message || 'Thông tin của bạn chỉ dùng để liên hệ tư vấn.' }}</small>
             </div>
+            <LeadFallback v-if="status === 'fallback' || status === 'error'" :fields="sentFields" :copied="copied" :failed="status === 'error'" />
           </form>
         </div>
       </div>

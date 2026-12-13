@@ -31,6 +31,9 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          # Optional: set a repository variable VITE_LEAD_ENDPOINT (e.g. a Formspree URL)
+          # so the contact forms send requests directly instead of showing Zalo/phone/email choices.
+          VITE_LEAD_ENDPOINT: ${{ vars.VITE_LEAD_ENDPOINT }}
       - name: Support direct links with Vue Router
         run: cp dist/index.html dist/404.html
       - name: Configure Pages

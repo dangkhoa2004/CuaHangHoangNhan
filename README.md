@@ -56,3 +56,16 @@ Metadata theo route nằm trong `src/router.ts`. Metadata mặc định, Open Gr
 The deployment workflow at `.github/workflows/pages.yml` builds and publishes the site whenever changes are pushed to `main`. It deploys to `https://dangkhoa2004.github.io/CuaHangHoangNhan/`. Vue Router direct links are supported by publishing a `404.html` fallback, and Vite uses the repository subpath as its production base.
 
 To publish an update, commit and push to `main`. In the GitHub repository, Pages must use **GitHub Actions** as its deployment source. The workflow has the required Pages and OIDC permissions.
+
+## Form liên hệ
+
+Form ở trang Liên hệ và Catalog gửi yêu cầu tới `VITE_LEAD_ENDPOINT` nếu được cấu hình (bất kỳ dịch vụ nhận JSON qua POST, ví dụ Formspree: `https://formspree.io/f/<mã-form>`).
+
+- Chạy local: tạo file `.env.local` với dòng `VITE_LEAD_ENDPOINT=...`.
+- GitHub Pages: vào Settings > Secrets and variables > Actions > Variables, thêm biến `VITE_LEAD_ENDPOINT`.
+
+Khi chưa cấu hình hoặc gửi không thành công, form sao chép nội dung yêu cầu và hiện ba cách gửi: nhắn Zalo, gọi điện hoặc gửi email.
+
+## Định mức thùng gạch
+
+Máy tính trên trang chi tiết sản phẩm dùng định mức tham khảo theo kích thước. Để dùng đúng số trên bao bì, thêm `boxCoverage` (m²/thùng) cho sản phẩm trong `src/data.ts`.

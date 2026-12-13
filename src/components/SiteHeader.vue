@@ -2,7 +2,10 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { computed } from 'vue';
+import { products } from '../data';
 const route = useRoute();
+// Show the anti-slip shortcut only once products have surface data to match it.
+const hasAntiSlip = products.some((product) => product.surfaceType?.toLocaleLowerCase('vi').includes('nhám'));
 const assetBase = import.meta.env.BASE_URL;
 const solidHeader = computed(() => route.path.startsWith('/san-pham/'));
 const scrolled = ref(false);
@@ -19,7 +22,7 @@ onUnmounted(() => window.removeEventListener('scroll', update));
     <button class="menu-toggle" :aria-label="menuOpen ? 'Đóng menu' : 'Mở menu'" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen"><font-awesome-icon class="ui-icon" :icon="menuOpen ? 'xmark' : 'bars'" aria-hidden="true" /></button>
     <nav class="main-nav" :class="{ open: menuOpen }" aria-label="Điều hướng chính">
       <RouterLink to="/" @click="menuOpen = false">TRANG CHỦ</RouterLink>
-      <div class="nav-products"><RouterLink to="/san-pham" @click="menuOpen = false">SẢN PHẨM</RouterLink><div class="mega"><strong>KHÁM PHÁ SẢN PHẨM</strong><RouterLink to="/san-pham">Tất cả sản phẩm</RouterLink><RouterLink to="/san-pham?size=60x120">Gạch khổ lớn</RouterLink><RouterLink to="/san-pham?pattern=Marble">Vân đá Marble</RouterLink><RouterLink to="/san-pham?surface=Nhám">Bề mặt chống trơn</RouterLink></div></div>
+      <div class="nav-products"><RouterLink to="/san-pham" @click="menuOpen = false">SẢN PHẨM</RouterLink><div class="mega"><strong>KHÁM PHÁ SẢN PHẨM</strong><RouterLink to="/san-pham">Tất cả sản phẩm</RouterLink><RouterLink to="/san-pham?size=60x120">Gạch khổ lớn</RouterLink><RouterLink to="/san-pham?pattern=Marble">Vân đá Marble</RouterLink><RouterLink v-if="hasAntiSlip" to="/san-pham?surface=Nhám">Bề mặt chống trơn</RouterLink></div></div>
       <RouterLink to="/bo-suu-tap" @click="menuOpen = false">BỘ SƯU TẬP</RouterLink><RouterLink to="/du-an" @click="menuOpen = false">DỰ ÁN</RouterLink><RouterLink to="/blog" @click="menuOpen = false">BLOG</RouterLink><RouterLink to="/showroom" @click="menuOpen = false">SHOWROOM</RouterLink><RouterLink to="/lien-he" @click="menuOpen = false">LIÊN HỆ</RouterLink>
     </nav>
   </header>

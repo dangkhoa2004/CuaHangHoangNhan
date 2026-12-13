@@ -1,3 +1,5 @@
+import type { ProductItem } from './types';
+
 const photo = (id: string, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 export const hero = [
   { title: 'Tĩnh lặng trong từng đường nét', label: 'PHÒNG TẮM', image: photo('photo-1600607687939-ce8a6c25118c') },
@@ -12,7 +14,7 @@ export const collections = [
   { title: 'GẠCH TRANG TRÍ', slug: 'gach-trang-tri', image: photo('photo-1600607687920-4e2a09cf159d') },
 ];
 const productImages = ['photo-1600607687939-ce8a6c25118c','photo-1600210492486-724fe5c67fb0','photo-1600566753086-00f18fb6b3ea','photo-1600607687920-4e2a09cf159d','photo-1600607687644-c7171b42498f','photo-1600566753190-17f0baa2a6c3','photo-1600607687939-ce8a6c25118c','photo-1600210492486-724fe5c67fb0'];
-export const products = productImages.map((img, i) => ({ id: i + 1, name: ['CALACATTA GOLD','TRAVERTINO IVORY','SANDSTONE GREY','OAK NATURAL','STATUARIO WHITE','LIMESTONE BEIGE','ONYX PEARL','CONCRETE ASH'][i], slug: `lux-${i + 1}`, sizeLabel: ['60x120','80x260','60x60','120x120'][i % 4], sku: `LC-${260 + i}`, image: photo(img, 800), categoryLabel: ['Gạch lát nền','Gạch ốp tường','Gạch lát sân','Gạch trang trí'][i % 4], patternType: ['Vân đá Marble','Travertine','Sandstone','Vân gỗ'][i % 4] }));
+export const products: ProductItem[] = productImages.map((img, i) => ({ id: i + 1, name: ['CALACATTA GOLD','TRAVERTINO IVORY','SANDSTONE GREY','OAK NATURAL','STATUARIO WHITE','LIMESTONE BEIGE','ONYX PEARL','CONCRETE ASH'][i], slug: `lux-${i + 1}`, sizeLabel: ['60x120','80x260','60x60','120x120'][i % 4], sku: `LC-${260 + i}`, image: photo(img, 800), categoryLabel: ['Gạch lát nền','Gạch ốp tường','Gạch lát sân','Gạch trang trí'][i % 4], patternType: ['Vân đá Marble','Travertine','Sandstone','Vân gỗ'][i % 4] }));
 export const projects = [
   { title: 'SANCTUARY', slug: 'sanctuary-vung-tau', location: 'Vũng Tàu', image: photo('photo-1600607687939-ce8a6c25118c'), summary: 'Chất liệu tự nhiên mở ra nhịp sống nghỉ dưỡng bên biển.' },
   { title: 'KHÁCH SẠN THE LEAF', slug: 'the-leaf-da-lat', location: 'Đà Lạt', image: photo('photo-1600210492486-724fe5c67fb0'), summary: 'Sự giao thoa tinh tế giữa kiến trúc đương đại và thiên nhiên.' },

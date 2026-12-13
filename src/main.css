@@ -709,3 +709,16 @@ html { scrollbar-width:thin; scrollbar-color:#a59b92 #eeeDEA; }
   .related-products-heading > a { font-size: 7px; }
   .related-products .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Contact fallback shown when a lead cannot be sent automatically. */
+.lead-fallback { margin-top: 14px; font-size: 12px; line-height: 1.6; }
+.lead-fallback p { margin: 0 0 8px; }
+.lead-fallback-note { opacity: .8; }
+.lead-fallback-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-fallback-actions a { padding: 10px 14px; border: 1px solid currentColor; font-size: 11px; font-weight: 500; letter-spacing: .08em; }
+.lead-fallback-actions a:hover { background: #a59b92; border-color: #a59b92; color: #fff; }
+
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; min-height: 0; }
+
+.area-waste { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; color: #89817a; font-size: 9px; font-weight: 500; letter-spacing: .13em; }
+.area-waste select { padding: 8px 10px; border: 1px solid #d8d3ce; background: white; color: #1a1a1a; font: inherit; font-size: 11px; letter-spacing: 0; }
